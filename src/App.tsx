@@ -57,12 +57,12 @@ const App: React.FC = () => {
     const trimmed = text.trim();
     if (!trimmed) return;
     setTodos((prev) =>
-      prev.map((t) => t.id === id) ? { ...t, text: trimmed } : t
+      prev.map((t) => (t.id === id ? { ...t, text: trimmed } : t))
     );
   };
 
   const clearCompleted = () =>
-    setTodos((prev) => prev.flter((t) => !t.completed));
+    setTodos((prev) => prev.filter((t) => !t.completed));
 
   useEffect(() => {
     document.title = `To-Do (${remaining} restante)`;
@@ -81,6 +81,7 @@ const App: React.FC = () => {
           todos={filtered}
           onToggle={toggleTodo}
           onDelete={deleteTodo}
+          onEdit={editTodo}
         />
         <StatsBar
           total={todos.length}
