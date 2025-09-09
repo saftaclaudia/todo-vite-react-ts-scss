@@ -1,0 +1,14 @@
+@mixin card {
+  background: var(--panel);
+  border: 1px solid var (--border);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+@mixin button-reset {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+}

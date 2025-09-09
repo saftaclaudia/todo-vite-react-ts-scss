@@ -1,0 +1,33 @@
+// Theme variables
+$radius: 14px;
+$shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+//Light
+$color-bg: #f6f7fb;
+$color-panel: #ffffff;
+$color-text: #1f2335;
+$color-muted: #6b7280;
+$color-accent: #6366f1;
+$color-danger: #ef4444;
+$color-border: #e5e7eb;
+
+//Light default
+:root {
+  --bg: #{$color-bg};
+  --panel: #{$color-panel};
+  --text: #{$color-text};
+  --muted: #{$color-muted};
+  --accent: #{$color-accent};
+  --danger: #{$color-danger};
+  --border: #{$color-border};
+}
+// Dark overrides
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #8b5cf6;
+  --danger: #f87171;
+  --border: #1f2937;
+}

@@ -1,0 +1,217 @@
+@use "./variables";
+@use "./mixins";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+    Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.app {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: clamp(16px, 2.5vw, 28px);
+}
+
+.app__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app__title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 40px);
+  letter-spacing: -0.02em;
+}
+
+.app__content {
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.app__footer {
+  text-align: center;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  @include mixins.button-reset;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+}
+
+.todo-form {
+  @include mixins.card;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 14px;
+}
+
+.todo-form__input {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: inherit;
+  outline: none;
+}
+
+.todo-form__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.todo-form__btn {
+  @include mixins.button-reset;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+
+.filter {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.filter__btn {
+  @include mixins.button-reset;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.filter__btn.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.todo-list {
+  @include mixins.card;
+  list-style: none;
+  padding: 8px;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.todo {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+
+.todo--done .todo__text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.todo__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.todo__check input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+}
+
+.todo__check input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo__custom-checkbox::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.todo__input {
+  width: 100%;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.todo__text {
+  user-select: none;
+}
+
+.todo__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.todo__btn {
+  @include mixins.button-reset;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.todo__btn--danger {
+  border-color: color-mix(in srgb, var(--danger) 50%, var(--border));
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  @include mixins.card;
+}
+
+.stats__clear {
+  @include mixins.button-reset;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
